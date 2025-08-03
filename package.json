@@ -1,6 +1,6 @@
 {
     "name": "workspace-version",
-    "version": "0.1.4",
+    "version": "0.2.0",
     "description": "A script to align package versions in an npm workspace",
     "bin": {
         "workspace-version": "dist/scripts/workspace-version.js",
@@ -30,6 +30,7 @@
     "author": "Giles Roadnight",
     "license": "ISC",
     "dependencies": {
+        "@npmcli/map-workspaces": "^4.0.2",
         "chalk": "^4.1.2",
         "message-await": "^0.3.1",
         "node-option": "^0.0.6",
@@ -38,6 +39,7 @@
     },
     "devDependencies": {
         "@types/node": "^16.11.26",
+        "@types/npmcli__map-workspaces": "^3.0.4",
         "@types/semver": "^7.3.9",
         "@typescript-eslint/eslint-plugin": "^5.17.0",
         "@typescript-eslint/parser": "^5.17.0",

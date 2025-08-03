@@ -3,10 +3,11 @@ import { promisify } from 'util';
 import print from 'message-await';
 import chalk from 'chalk';
 import { Dependencies, DependencyType, IPackageJson, WorkspaceWithPath } from './contracts';
-import { join } from 'path';
+import { join, dirname } from 'path';
 import { defaultSource } from './constants';
 import { firstValueFrom, from, mergeMap, toArray } from 'rxjs';
 import { WorkspaceDependencies } from '.';
+import mapWorkspaces from '@npmcli/map-workspaces';
 
 const awaitReadFile = promisify(readFile);
 const awaitWriteFile = promisify(writeFile);
@@ -16,8 +17,13 @@ export async function loadAllPackages(packagePath: string): Promise<{
     childPackages: WorkspaceWithPath[];
 }> {
     const packageJson = await loadPackageJson(packagePath);
-
-    const childWorkspaces = packageJson?.workspaces || [];
+    const workspaceMap = await mapWorkspaces({
+        cwd: dirname(packagePath),
+        pkg: {
+            workspaces: packageJson?.workspaces || [],
+        },
+    });
+    const childWorkspaces = Array.from(workspaceMap.values());
 
     if (childWorkspaces.length === 0) {
         console.log(chalk.yellow(`No child workspaces found. Exiting.`));
